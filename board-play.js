@@ -1,10 +1,11 @@
 /* Homepage chalkboard: the three playful bits.
 
-   1. THE LOOP. While the pointer is over the tagline (anywhere inside the ring of
-      arrows, or on the word above it), the brain and book travel clockwise along the
-      arrows. At an arrow's head each one fades out and comes back at the tail of the
-      other arrow. When the pointer leaves, they stop where they are. A tap does one
-      lap on a touch screen.
+   1. THE LOOP. The brain and book travel clockwise along the arrows. At an arrow's
+      head each one fades out and comes back at the tail of the other arrow. When the
+      page opens they swap ends — each travels to the middle of the opposite arrow and
+      stops. After that they move only while the pointer is over the tagline (anywhere
+      inside the ring of arrows, or on the word above it), and stop where they are when
+      it leaves. A tap does one full lap on a touch screen.
 
    2. DRAGGING. With a mouse or pen, the photo and the sticky notes can be picked up
       and put anywhere on the board. A plain click on a note still opens its page.
@@ -24,6 +25,8 @@
   var SPEED = 0.42;        /* arrows travelled per second; bigger is faster */
   var SHADE = [255, 255, 255];   /* color of the shading, as red, green, blue */
   var FADE = 0.08;         /* how much of each arrow's end is spent fading */
+  var OPENING = 1;         /* arrows travelled when the page opens; 1 is half the loop,
+                              so each drawing ends on the middle of the opposite arrow */
 
   /* ---- the tagline picture's own geometry (chalktext_home_loop.png is 796 x 366) ---- */
   var W = 796, H = 366, PAD = 38;
@@ -60,6 +63,7 @@
   picture.height = arrows.height = H * 2;
   var pc = picture.getContext('2d'), ac = arrows.getContext('2d');
   var phase = 0, speed = 0, running = false, lastTime = 0, lapEnd = null, waiting = null;
+  var opening = false;     /* true only for the lap the page opens with */
 
   function spots() { return { brain: place(0.5 + phase), book: place(1.5 + phase) }; }
 
@@ -193,6 +197,14 @@
       phase = lapEnd;
       lapEnd = null;
       speed = 0;
+      /* The opening lap ends in a full stop. Moving the mouse during those few
+         seconds would otherwise have left `hovering` set, and the lap would run
+         straight on into a hover — looking like it never stopped. Clearing it
+         means only a fresh move over the tagline starts it again. */
+      if (opening) {
+        opening = false;
+        hovering = false;
+      }
     }
     if (!speed) { running = false; phase %= 2; draw(); return; }
     draw();
@@ -348,7 +360,20 @@
     var got = {}, left = names.length;
     names.forEach(function (n) {
       var im = new Image();
-      im.onload = function () { got[n] = im; if (--left) return; layers = got; if (!inHand() && !board.rubbedOut()) draw(); };
+      im.onload = function () {
+        got[n] = im;
+        if (--left) return;
+        layers = got;
+        if (inHand() || board.rubbedOut()) return;
+        draw();
+        /* On arrival each drawing travels to the middle of the opposite arrow and
+           stops there — half a turn, enough to show the loop and the fade at the
+           arrowhead. After that it only runs on hover. run() sits this out for
+           anyone who has asked for reduced motion. */
+        opening = true;
+        lapEnd = phase + OPENING;
+        run();
+      };
       im.src = base + n + '.png';
     });
   });
