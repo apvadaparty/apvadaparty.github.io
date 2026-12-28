@@ -27,8 +27,10 @@ a prefix — but for `apvadaparty.github.io` they are correct as written.
 ├── board-play.js                   Homepage: brain/book loop, and dragging the photo and sticky-note menu
 ├── chalk/                          Layers of the homepage tagline, for the loop
 ├── tools/check.py                  Checks the site against the rules (run it yourself)
+├── tools/pubs.py                   Refreshes the publication list from OpenAlex
 ├── .nojekyll                       Tell Pages: serve as-is
 ├── research/index.html             Research: areas, lab affiliations, projects
+├── research/publications.js        Publication DATA (generated) + its renderer
 ├── faq/index.html                  Student FAQ
 ├── blog/index.html                 Blog: list of posts
 ├── talks/index.html                Talks
@@ -56,16 +58,22 @@ a prefix — but for `apvadaparty.github.io` they are correct as written.
 **Routes are folders with an `index.html`.** Clean URLs (`/research/`, `/teaching/cse151b/schedule/`)
 come for free; there is no router.
 
-**Exactly two regions are JavaScript-rendered.** Everything else is authored HTML.
+**Three regions are JavaScript-rendered.** Everything else is authored HTML.
 
 1. The **schedule grid** on `teaching/cse151b/schedule/index.html`, rendered from
    `schedule.js` by `schedule/render-schedule.js` into `<div id="schedule">`.
 2. The **instructor-course list** on `teaching/index.html`, rendered by `courses.js`
    into `<div id="course-list">`.
+3. The **publication list** on `research/index.html`, rendered by
+   `research/publications.js` into `<div id="pub-list">`.
 
-Both regions have a `<noscript>` fallback in the HTML, so with JavaScript off the schedule
-points to the syllabus PDF and the course list still shows CSE 151B. `courses.js`
-holds its data *and* its render function; the schedule keeps them in the two files above.
+Each region has a `<noscript>` fallback in the HTML, so with JavaScript off the schedule
+points to the syllabus PDF, the course list still shows CSE 151B, and the publication list
+still shows every paper. `courses.js` and `publications.js` each hold their data *and*
+their render function; the schedule keeps them in the two files above.
+
+The publication list is the only one whose data is **generated**: `python3 tools/pubs.py`
+refreshes it from OpenAlex. See "Update the publication list" below.
 
 **The top nav is hardcoded, identical on every page, between markers:**
 
@@ -109,6 +117,23 @@ identical block onto the others, then set `aria-current="page"` on the right lin
 **Update a reading.** Readings and videos live in the schedule: edit that day's `materials` in
 `teaching/cse151b/schedule.js`.
 
+**Update the publication list.** Run `python3 tools/pubs.py` (add `--dry-run` to preview).
+It refetches from OpenAlex and rewrites both the `PUBS` array in `research/publications.js`
+and the matching `<noscript>` list in `research/index.html`, so the two cannot drift. Only
+the text between the `PUBS:START/END` and `PUBS-NOSCRIPT:START/END` markers is touched;
+the render function around it is hand-written and is left alone.
+
+Two things to know before editing it by hand:
+
+- It reads an OpenAlex **author id**, not a name. Three researchers publish as "Annapurna
+  Vadaparty" — a gynecologic oncologist and a cardiology researcher are the other two — so
+  a name-based lookup pulls in their papers. Do not change `AUTHOR` in `tools/pubs.py`.
+- arXiv preprints are left out on purpose. A paper that was a preprint and later appeared
+  at a venue is kept, under the venue.
+
+A record OpenAlex gets wrong is corrected in the `FIXES` table in `tools/pubs.py`, keyed by
+DOI, so the correction survives the next refresh. Editing `PUBS` directly does not.
+
 **Archive an offering.** Copy the whole `cse151b/` folder to, e.g., `cse151b/su26/`.
 Because the course sub-nav, `schedule.js`, and `cse151b_syllabus.pdf` are all referenced with
 relative paths, the copy works with no edits. Then edit the files at the **bare** route
@@ -150,8 +175,8 @@ Skip link, visible keyboard focus, and `prefers-reduced-motion` are all in.
 - **"Recitation" is rendered as "Discussion"** everywhere, by decision.
 - **Populate, don't hallucinate.** A pre-lecture item is linked only when a real URL
   exists for it; otherwise it is plain text. Items the syllabus left as TODO are shown as a
-  visibly-marked "to be finalized" (`.tbd`) rather than invented. No publications list is
-  included on the Research page, by request.
+  visibly-marked "to be finalized" (`.tbd`) rather than invented. The Research page's
+  publication list is generated from OpenAlex rather than typed by hand, for the same reason.
 - **Videos come only from the supplied pre-lecture video list** (verified titles + YouTube
   IDs), to avoid inventing video references.
 

@@ -59,8 +59,10 @@ text, page descriptions, and code comments.
   Teaching Methods is forest green `#1a5c38`.
 - Type: **Lato** throughout, loaded from Google Fonts. (Caveat is for the homepage board
   only; see the exceptions below.)
-- Greys for secondary text are contrast-checked: `--muted #595959` (7:1, AAA),
-  `--faint #6a6a6a` (5.4:1, AA). Do not lighten these past AA.
+- Greys for secondary text are contrast-checked **against the `#fafaf7` page background**:
+  `--muted #595959` (6.7:1), `--faint #6a6a6a` (5.17:1, AA). Do not lighten these past AA —
+  `--faint` has only 0.67 of headroom over the 4.5:1 floor. (The older 7:1 / 5.4:1 figures
+  were measured against pure white.)
 
 ### Homepage exceptions (approved by the owner — do not "fix" these)
 
@@ -141,9 +143,9 @@ personal nav to course pages.
 
 ---
 
-## Data-driven (JS-rendered) parts — schedule and course list ONLY
+## Data-driven (JS-rendered) parts — schedule, course list, publications ONLY
 
-Exactly **two** regions are rendered from data at load time; everything else is
+Exactly **three** regions are rendered from data at load time; everything else is
 authored HTML.
 
 1. **Schedule grid** — `teaching/cse151b/schedule/index.html`, rendered from
@@ -151,16 +153,35 @@ authored HTML.
    into `<div id="schedule">`.
 2. **Instructor course list** — `teaching/index.html`, rendered by `teaching/courses.js`
    (`const COURSES = …`) into its placeholder.
+3. **Publication list** — `research/index.html`, rendered by `research/publications.js`
+   (`const PUBS = …`) into `<div id="pub-list">`.
 
 Rules:
-- Each data set lives in **one `.js` file**, loaded via `<script src>`. `courses.js` also
-  holds its small vanilla render function; the schedule's is in `render-schedule.js`.
+- Each data set lives in **one `.js` file**, loaded via `<script src>`. `courses.js` and
+  `publications.js` also hold their small vanilla render function; the schedule's is in
+  `render-schedule.js`.
+- **Load the data file by a RELATIVE path** (`src="publications.js"`, `src="../schedule.js"`),
+  never root-relative — a root-relative `src` 404s under `file://` and the region renders
+  empty, which `<noscript>` does *not* rescue. (Decorative scripts may stay root-relative:
+  losing one of those costs an effect, not the content.)
 - **No `fetch()`** — so `file://` preview works by just opening the file.
 - `courses.js` is the **single source of truth** for which courses exist; the Teaching
   list renders from it. Adding a course does **not** touch the hardcoded nav.
-- **Both regions keep a `<noscript>` fallback:** the schedule's points to the syllabus
-  PDF; the course list's is a plain static `<ul>` of course names + links — so neither
-  page is ever blank without JS.
+- **All three regions keep a `<noscript>` fallback:** the schedule's points to the syllabus
+  PDF; the course list's is a plain static `<ul>` of course names + links; the publication
+  list's is a static `<ol>` of every paper — so no page is ever blank without JS.
+
+**The publication list is the one GENERATED region.** `python3 tools/pubs.py` refreshes it
+from OpenAlex (Google Scholar has no API, blocks scripts, and truncates author lists to
+"et al."), rewriting the `PUBS` array in `research/publications.js` *and* the `<noscript>`
+list in `research/index.html` — only between their `PUBS:START/END` and
+`PUBS-NOSCRIPT:START/END` markers. The render function outside the markers is hand-written
+and is never touched. This is owner-run tooling like `tools/check.py`, **not** a build step:
+the generated file is committed, and Pages serves it as-is. Two standing constraints: it
+keys on an OpenAlex **author id**, because three researchers publish under the owner's name;
+and arXiv preprints are excluded, though a preprint that later appeared at a venue is kept
+under the venue. Corrections to a bad OpenAlex record go in the `FIXES` table in
+`tools/pubs.py`, keyed by DOI, so they survive the next refresh — editing `PUBS` does not.
 
 ---
 
@@ -175,6 +196,7 @@ Rules:
 - **Change the nav:** find-and-replace the block between `NAV:START/END`
   (or `COURSE-NAV:START/END`) across the relevant pages.
 - **Update a reading:** edit the day's `materials` in `teaching/cse151b/schedule.js`.
+- **Update the publication list:** run `python3 tools/pubs.py` (`--dry-run` to preview).
 
 ---
 
