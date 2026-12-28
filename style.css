@@ -426,9 +426,9 @@ p, ul, ol, dl, table { margin: 0 0 1rem; }
    footer) read as navigation and keep the clean, underline-free look. */
 a { color: var(--accent); }
 a:visited { color: var(--accent-dark); }
-main a:not(.btn-link) { transition: background 150ms ease; }
-main a:not(.btn-link):hover,
-main a:not(.btn-link):focus { background: var(--accent-soft); }
+main a:not(.btn-link):not(.scroll-hint) { transition: background 150ms ease; }
+main a:not(.btn-link):not(.scroll-hint):hover,
+main a:not(.btn-link):not(.scroll-hint):focus { background: var(--accent-soft); }
 main p a, main li a, main dd a, main dt a {
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -819,6 +819,19 @@ body.home main.home {
     padding: 10px;
     line-height: 0;
   }
+  /* Hover (or keyboard focus): the arrowheads dip down and come back, a nudge to
+     scroll — no highlight behind them. The <a> itself holds still, so its focus
+     outline does not move with them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-hint:hover svg,
+    .scroll-hint:focus-visible svg { animation: scroll-hint-bob 1100ms ease-in-out infinite; }
+  }
+  @keyframes scroll-hint-bob {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(7px); }
+    60%  { transform: translateY(0); }
+    100% { transform: translateY(0); }   /* a beat of rest before the next nudge */
+  }
   #intro { scroll-margin-top: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -838,8 +851,11 @@ body.home .masthead.tool-chalk * {
 }
 /* the photo and the sticky notes can be dragged around the board (board-play.js) */
 body.home .masthead { -webkit-user-select: none; user-select: none; }
-body.home .board-id { z-index: 2; }          /* photo above the chalk... */
-body.home .topnav { z-index: 3; }            /* ...and the menu above everything */
+/* Starting order: photo above the chalk, menu above both. Each is a stacking context,
+   so board-play.js raises the whole group when a piece in it is picked up — otherwise the
+   photo could never come out from under a note. */
+body.home .board-id { z-index: 2; }
+body.home .topnav { z-index: 3; }
 body.home .topnav li { position: relative; }
 body.home .pinned-photo,
 body.home .chalk-tray-deco .tray-eraser,
