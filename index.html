@@ -17,10 +17,10 @@
   <ul>
     <li><a href="/" aria-current="page">Home</a></li>
     <li><a href="/teaching/">Teaching</a></li>
-    <li><a href="/research/">Research</a></li>
     <li><a href="/faq/"><span class="nav-long">Student </span>FAQ</a></li>
-    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/research/">Research</a></li>
     <li><a href="/talks/">Talks</a></li>
+    <li><a href="/blog/">Blog</a></li>
   </ul>
 </nav>
 <!-- NAV:END -->
@@ -36,7 +36,7 @@
       <circle cx="22" cy="21" r="14.5" fill="#2c2c2c"/>
       <path d="M12 17a11 11 0 0 1 9-7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <h1>Annapurna Vadaparty</h1>
+    <p class="polaroid-name">Annapurna Vadaparty</p>
   </div>
 </div>
 <img class="chalk-tagline" data-drag-tools src="/chalktext_home_loop.png" alt="Bringing learning sciences to the classroom, with arrows looping between learning sciences and classroom, a small brain, and a book with an apple on top.">
@@ -70,10 +70,12 @@
     <path d="M12.8 19.4h0.7M20.6 18.1h1.7M27.1 18.0h1.6M33.1 16.3h1.4M32.6 18.8h1.1M28.9 18.7h1.3M23.2 16.4h1.3M22.7 15.0h1.4M35.8 18.8h1.5M15.2 18.1h1.3M17.0 18.6h0.7M27.5 14.7h1.3" stroke="#efefea" stroke-opacity="0.45" stroke-width="0.36" stroke-linecap="round"/>
     <path d="M4.2 5.70h2.5M22.9 2.10h1.9M11.9 5.70h0.8M9.2 4.50h1.9M8.1 6.90h2.4M19.9 5.70h1.2M25.5 5.70h1.2M30.0 5.70h2.2M34.5 3.30h1.5M32.9 6.90h1.2M21.9 3.30h2.3M30.0 2.10h2.5M31.6 4.50h1.0M12.6 5.70h1.2M16.1 5.70h1.7M28.1 4.50h2.3" stroke="#b5b5ae" stroke-opacity="0.5" stroke-width="0.26" stroke-linecap="round"/>
   </g>
-  <!-- chalk: rectangle body with oval right end cap -->
+  <!-- chalk: a cylinder on its side: rounded far end, shaded underneath, flat near end -->
   <g class="tray-chalk">
-    <rect x="64" y="13" width="46" height="7" fill="#f0f0ee"/>
-    <ellipse cx="110" cy="16.5" rx="2" ry="3.5" fill="#ddddd8"/>
+    <path d="M64 13H110V20H64A2 3.5 0 0 1 64 13Z" fill="#f0f0ee"/>
+    <path d="M62.2 18H110V20H64A2 3.5 0 0 1 62.2 18Z" fill="#d6d6d0"/>
+    <path d="M63.6 14.6H109" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>
+    <ellipse cx="110" cy="16.5" rx="2" ry="3.5" fill="#dcdcd6" stroke="#c4c4bd" stroke-width="0.3"/>
   </g>
 </svg>
 <!-- BANNER:END -->
@@ -91,10 +93,16 @@
       <circle cx="22" cy="21" r="14.5" fill="#2c2c2c"/>
       <path d="M12 17a11 11 0 0 1 9-7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <h1>Annapurna Vadaparty</h1>
+    <p class="polaroid-name">Annapurna Vadaparty</p>
   </div>
-  <p class="greeting">Hello! I'm Annapurna.</p>
-  <p>
+  <h1 class="greeting">Hello! I'm Annapurna.</h1>
+  <!-- hint to scroll: two arrowheads at the bottom of the first screen (not shown on phones) -->
+  <a class="scroll-hint" href="#intro" aria-label="Skip down to the introduction">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 34 34" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 4.75l14 13L31 4.75M3 17.25l14 13L31 17.25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  <p id="intro">
     I'm a recent Ph.D. graduate from UC San Diego where I studied Computer Science and
     Engineering with a Specialization in Cognitive Science.
   </p>

@@ -230,7 +230,7 @@
   /* ================= 2. dragging ================= */
 
   var SLOP = 5;            /* px the pointer must travel before a click counts as a drag */
-  var pieces = [], drag = null, topmost = 1, justDragged = false;
+  var pieces = [], drag = null, topmost = 1, justDragged = false, pressed = null;
 
   masthead.querySelectorAll('.pinned-photo, .topnav li').forEach(function (el) {
     pieces.push({ el: el, x: 0, y: 0 });
@@ -251,7 +251,8 @@
   masthead.addEventListener('pointerdown', function (e) {
     lastPointer = e.pointerType;
     justDragged = false;
-    if (e.pointerType === 'touch' || e.button !== 0 || inHand()) return;  /* touch must still scroll */
+    pressed = null;
+    if (e.pointerType === 'touch' || e.button !== 0 || e.ctrlKey || inHand()) return;  /* touch must still scroll */
     var p = pieceOf(e.target);
     if (!p) return;
     var r = p.el.getBoundingClientRect(), b = masthead.getBoundingClientRect();
@@ -260,6 +261,9 @@
       /* how far it can go before it would leave the board */
       minX: b.left - r.left, maxX: b.right - r.right, minY: b.top - r.top, maxY: b.bottom - r.bottom
     };
+    pressed = e.target.closest('a');
+    p.el.style.zIndex = ++topmost;
+    p.el.classList.add('lifted');   /* style.css peels a note up as soon as it is pressed */
   });
 
   masthead.addEventListener('pointermove', function (e) {
@@ -270,8 +274,6 @@
         if (Math.hypot(dx, dy) < SLOP) return;
         drag.moving = true;
         hovering = false;
-        drag.piece.el.style.zIndex = ++topmost;
-        drag.piece.el.classList.add('lifted');   /* style.css peels a note up */
         masthead.classList.add('dragging');
         /* keep following the pointer off the board; not before now, or a plain click
            would go to the board instead of the link */
@@ -286,8 +288,8 @@
   });
 
   function drop() {
-    if (drag && drag.moving) {
-      justDragged = true;
+    if (drag) {
+      justDragged = drag.moving;
       drag.piece.el.classList.remove('lifted');
     }
     if (!running && partFaded()) setTimeout(run, 0);   /* the eraser froze them mid-fade */
@@ -296,10 +298,20 @@
   }
   window.addEventListener('pointerup', drop);
   window.addEventListener('pointercancel', drop);
+  window.addEventListener('contextmenu', drop);
   masthead.addEventListener('pointerleave', function () { hovering = false; });
 
   /* letting go of a note must not open its page */
   masthead.addEventListener('click', function (e) {
+    var link = pressed;
+    pressed = null;
+    if (link && !justDragged && !link.contains(e.target)) {
+      /* pressed on the part of the note that peeled away from under the pointer */
+      link.dispatchEvent(new MouseEvent('click', {
+        bubbles: true, cancelable: true, view: window, metaKey: e.metaKey, shiftKey: e.shiftKey
+      }));
+      return;
+    }
     if (!justDragged) return;
     justDragged = false;
     e.preventDefault();

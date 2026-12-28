@@ -3,13 +3,13 @@
    ONE shared stylesheet for the whole site.
 
    Vibe modeled on shannon-ellis.com: clean white background,
-   light-gray header band, Montserrat body / Lato headings,
+   light-gray header band, Lato throughout,
    a single narrow reading column, and one accent color used
    for headings (h3) and links. Her indigo accent is replaced
-   here with maroon.
+   here with chalkboard green.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&family=Caveat:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Caveat:wght@700&display=swap');
 
 :root {
   --bg:          #fafaf7;  /* page background (soft off-white) */
@@ -103,8 +103,7 @@ main.with-profile {
   padding: 1.5rem 1.25rem;
   text-align: center;
 }
-/* the name is the page's <h1> on the homepage; elsewhere the page title owns the
-   <h1>, so the panel uses .profile-name and only borrows the styling */
+/* the page title owns the <h1>, so the panel uses .profile-name */
 .profile h1,
 .profile .profile-name {
   margin: 0 0 1rem;
@@ -126,13 +125,13 @@ main.with-profile {
 @media (min-width: 701px) { .page-body { min-height: calc(20vw + 260px); } }
 .home-body > :first-child,
 .page-body > :first-child { margin-top: 0; }
-/* the homepage greeting: heading type, a size down from an h2, but not a section
-   heading — it stays a <p> so the document outline reads Name > sections */
+/* the homepage greeting: the page's <h1>, set a size down from the other pages' titles */
 .greeting {
   font-family: 'Lato', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--heading);
+  line-height: 1.8;
   margin: 0 0 .4rem;
 }
 .profile-links {
@@ -198,9 +197,9 @@ main.with-profile {
 
 /* ---- masthead + primary nav ---- */
 /* The banner is a row-reverse flex row so the nav (first in the HTML) sits at the
-   right and the chalk tagline to its left. Because they are real flex items, they
-   wrap to a second line exactly when they stop fitting — no width breakpoint to
-   keep in sync. On wrap the nav keeps the first line and the tagline drops below. */
+   right and the chalk tagline to its left. Above 860px they stay on one row and the
+   tagline shrinks to fit; below that the tagline drops under the nav (see "banner on
+   one row" further down). */
 .masthead {
   background: #3a5a40 url('/chalkboard_screenshot.png') center/cover no-repeat;
   border-bottom: 1px solid #9aa89a;
@@ -279,22 +278,38 @@ main.with-profile {
 .tray-eraser.tool-in-hand,
 .tray-chalk.tool-in-hand { visibility: hidden; }
 
-/* eraser: plain block in the felt's dark grey, sized to the whole tray eraser
+/* eraser: felt strips with paler worn edges, sized to the whole tray eraser
    (44x16.5 including its bevelled top); hot-spot centred so the wipe follows the
    middle of the block */
 .masthead.tool-eraser,
 .masthead.tool-eraser * {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='16.5'><rect width='44' height='16.5' fill='%233a3a3a'/></svg>") 22 8, crosshair;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='16.5' viewBox='0 0 88 33'><rect x='1.5' y='1.5' width='85' height='30' rx='3' fill='%23161616'/><rect x='0.7' y='0.7' width='86.5' height='6.1' rx='3' fill='%23383838' stroke='%236b6b68' stroke-width='.8'/><rect x='1.3' y='7.1' width='85.4' height='6.1' rx='3' fill='%23303030' stroke='%23626260' stroke-width='.8'/><rect x='0.6' y='13.5' width='86.8' height='6.1' rx='3' fill='%23343434' stroke='%23676764' stroke-width='.8'/><rect x='1.1' y='19.9' width='85.8' height='6.1' rx='3' fill='%232d2d2d' stroke='%235d5d5a' stroke-width='.8'/><rect x='0.8' y='26.3' width='86.5' height='6.1' rx='3' fill='%23272727' stroke='%23535351' stroke-width='.8'/><path d='M76 16.2h1M11 29.5h5M7 9.9h1M46 2.4h3M52 10.3h1M34 30.7h1M26 9.0h1M47 17.0h1M53 28.9h3M47 4.1h3M36 28.7h3M31 22.1h2M10 9.5h3M59 15.9h5M43 2.7h2M36 24.3h1M48 30.4h2M49 16.7h3M76 3.6h4M60 3.1h3M26 22.6h4M75 3.3h3M8 23.7h2M34 11.4h3M38 10.2h5M70 22.2h3M56 16.1h2M17 2.9h2M67 21.9h2M36 9.7h3M56 10.1h3M39 4.8h5M34 29.0h1M9 21.6h2M12 10.4h1M15 28.1h2M9 2.8h3M77 16.8h3M69 5.2h3M28 21.8h4M40 17.1h3M76 10.2h2M73 30.1h2M57 3.0h2M31 9.3h3M29 28.5h4' stroke='%238f8f8a' stroke-opacity='0.45' stroke-width='0.5' stroke-linecap='round'/><path d='M65 11.1h4M19 10.1h4M64 3.6h2M77 29.1h5M77 16.1h2M40 9.6h3M68 29.2h4M67 2.6h3M40 9.1h4M11 17.8h4M35 24.2h4M79 8.7h3M65 21.8h4M54 22.5h3M6 11.0h4M44 5.0h3M67 9.2h2M42 17.3h2M36 28.2h5M72 17.0h4M36 30.6h3M16 29.3h4M50 10.9h2M40 10.8h3M56 16.6h3M71 2.4h2' stroke='%23101010' stroke-opacity='0.7' stroke-width='0.6' stroke-linecap='round'/><path d='M63 3.7h3M38 4.0h3M19 28.6h3M43 22.1h3M74 17.7h2M14 21.8h3M55 3.5h2M64 17.7h2M15 17.6h5' stroke='%23efefea' stroke-opacity='0.5' stroke-width='0.7' stroke-linecap='round'/></svg>") 22 8, crosshair;
 }
 /* chalk: the tray's stick at 45 degrees, hot-spot on the drawing tip. Drawn at
    three quarters of the ledge stick's 48x7 — at this angle its footprint is a
    34px square, so full size reads much heavier than the flat stick it came from. */
 .masthead.tool-chalk,
 .masthead.tool-chalk * {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><g transform='rotate(-45 16 16)'><rect x='-2' y='13.375' width='34' height='5.25' fill='%23f0f0ee'/><ellipse cx='32' cy='16' rx='2' ry='2.625' fill='%23ddddd8'/></g></svg>") 3 29, crosshair;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g transform='rotate(-45 16 16)'><path d='M-2 13.375H32V18.625H-2A2 2.625 0 0 1 -2 13.375Z' fill='%23f0f0ee'/><path d='M-3.45 17.2H32V18.625H-2A2 2.625 0 0 1 -3.45 17.2Z' fill='%23d2d2cc'/><path d='M-2.2 14.6H31' stroke='%23fff' stroke-width='.8' stroke-linecap='round'/><ellipse cx='32' cy='16' rx='1.7' ry='2.625' fill='%23dcdcd6' stroke='%23bdbdb6' stroke-width='.25'/></g></svg>") 3 29, crosshair;
 }
 @media (max-width: 599px) {
   .chalk-tagline { width: min(360px, calc(100% - 95px)); }
+}
+/* banner on one row: the tagline takes the space the six links leave. If a link is
+   added to the menu, raise 645px by about its width. */
+@media (min-width: 861px) {
+  body:not(.home) .masthead { flex-wrap: nowrap; padding-right: calc(4vw + 15px); }
+  body:not(.home) .topnav { flex: none; }
+  body:not(.home) .topnav ul { gap: clamp(.9rem, 1.9vw, 1.4rem); }
+  body:not(.home) .chalk-tagline {
+    flex: none;
+    width: min(576px, calc(96vw - 645px + max(0px, (1215px - 100vw) * .14)));
+  }
+}
+/* tablets: no room for one row, so stack the two and center them */
+@media (min-width: 600px) and (max-width: 860px) {
+  body:not(.home) .masthead { flex-direction: column; flex-wrap: nowrap; padding-right: 0; }
+  body:not(.home) .chalk-tagline { width: 440px; margin: 0 auto; top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chalk-tagline { -webkit-mask-image: none; mask-image: none; }
@@ -389,7 +404,7 @@ h2 {
 }
 h3 {
   font-size: 1.2rem;
-  color: var(--accent);   /* Ellis accents h3; maroon here */
+  color: var(--accent);   /* Ellis accents h3; so do we */
   margin: 1.5rem 0 .35rem;
 }
 p, ul, ol, dl, table { margin: 0 0 1rem; }
@@ -404,7 +419,7 @@ p, ul, ol, dl, table { margin: 0 0 1rem; }
 }
 
 /* ---- links in body content ----
-   Ellis style is color + a soft highlight on hover. But maroon links sit at
+   Ellis style is color + a soft highlight on hover. But green links sit at
    essentially the same luminance as the body text, so colour alone is not a
    sufficient cue (WCAG 1.4.1 / technique G183). Links embedded in prose and
    lists therefore carry an underline; the grouped nav bars (topnav, coursenav,
@@ -624,12 +639,13 @@ button:focus-visible,
   font-size: .9rem;
   color: var(--muted);
 }
+body.home .foot { max-width: none; }   /* the homepage intro is centered on the full page */
 .foot a { color: var(--muted); text-decoration: underline; }
 .foot a:hover, .foot a:focus { color: var(--heading); }
 
 /* ---- reduced motion (we use none, but honor intent) ---- */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* ---- small screens: tighten masthead ---- */
@@ -644,9 +660,10 @@ button:focus-visible,
    Photo under a magnet, name in chalk, looped tagline. The other
    pages keep the slim sticky banner defined in .masthead above.
    ============================================================ */
+body.home { --board: max(425px, 53vh); }   /* board height: a bit over half the screen; change 53vh to resize */
 body.home .masthead {
   position: relative;            /* too tall to stay pinned while scrolling */
-  min-height: max(480px, 60vh);  /* a bit over half the screen; change 60vh to resize */
+  min-height: var(--board);
   padding: 22px calc(5% + 214px) 60px 5%;   /* 214px: room for the menu; 60px: keeps the writing up off the ledge */
   background-image: url('/chalkboard_large.jpg');
   /* the ledge: a white top the tools rest on, and a shaded front face below it */
@@ -718,7 +735,7 @@ body.home .masthead {
   body.home .topnav li a:focus { transform: rotate(0deg); text-decoration: underline; text-decoration-color: #222 !important; text-underline-offset: 4px; }
   body.home .topnav li a:focus-visible { outline-color: #fff; }
 
-  /* Peeling a note off the board while it is dragged (board-play.js adds .lifted). The
+  /* Peeling a note off the board while it is pressed or dragged (board-play.js adds .lifted). The
      note is cut along a slanted fold line, and ::after is the right-hand part folded
      back over it, showing the paler underside. */
   body.home .topnav li { transition: filter 220ms ease; }
@@ -754,7 +771,7 @@ body.home .pinned-photo img {
   object-position: center 25%;
 }
 body.home .pinned-photo svg { position: absolute; top: -9px; left: calc(50% - 15px); }
-body.home .pinned-photo h1 {
+body.home .pinned-photo .polaroid-name {
   margin: 0 -8px;
   font-family: 'Caveat', cursive;
   font-size: 24px;
@@ -777,6 +794,36 @@ body.home main.home {
   margin: 40px auto 10px;
   padding: 0 5% 3rem;
 }
+@media (min-width: 861px) {
+  /* the greeting alone fills the screen below the board; the intro starts just past it */
+  body.home main.home { margin-top: 0; position: relative; }
+  body.home .greeting {
+    display: grid;
+    place-content: center;
+    min-height: max(110px, calc(100vh - var(--board)));
+    margin: 0;
+    padding-bottom: 6vh;         /* sits a little above the middle; raise this to move it higher */
+    box-sizing: border-box;
+    font-size: 2rem;
+    line-height: 1.3;
+  }
+}
+/* two arrowheads at the bottom of the first screen; a click goes down to the intro */
+.scroll-hint { display: none; }
+@media (min-width: 861px) and (min-height: 600px) {
+  .scroll-hint {
+    display: block;
+    position: absolute;
+    top: calc(100vh - var(--board) - 66px);
+    left: calc(50% - 27px);
+    padding: 10px;
+    line-height: 0;
+  }
+  #intro { scroll-margin-top: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(body.home) { scroll-behavior: smooth; }
+}
 body.home .profile-links { justify-content: flex-start; }
 /* tray tools at twice the slim banner's size, on the right, and matching cursors; the
    eraser in hand shows its felt strips, each with a paler worn edge */
@@ -787,7 +834,7 @@ body.home .masthead.tool-eraser * {
 }
 body.home .masthead.tool-chalk,
 body.home .masthead.tool-chalk * {
-  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'><g transform='rotate(-45 16 16)'><rect x='-2' y='13.375' width='34' height='5.25' fill='%23f0f0ee'/><ellipse cx='32' cy='16' rx='2' ry='2.625' fill='%23ddddd8'/></g></svg>") 6 58, crosshair;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 32 32'><g transform='rotate(-45 16 16)'><path d='M-2 13.375H32V18.625H-2A2 2.625 0 0 1 -2 13.375Z' fill='%23f0f0ee'/><path d='M-3.45 17.2H32V18.625H-2A2 2.625 0 0 1 -3.45 17.2Z' fill='%23d2d2cc'/><path d='M-2.2 14.6H31' stroke='%23fff' stroke-width='.8' stroke-linecap='round'/><ellipse cx='32' cy='16' rx='1.7' ry='2.625' fill='%23dcdcd6' stroke='%23bdbdb6' stroke-width='.25'/></g></svg>") 5 59, crosshair;
 }
 /* the photo and the sticky notes can be dragged around the board (board-play.js) */
 body.home .masthead { -webkit-user-select: none; user-select: none; }
@@ -830,6 +877,7 @@ body.home .intro-photo { display: none; }
     margin: 14px auto 0;
   }
   body.home main.home { margin-top: 24px; }
+  .greeting { line-height: 1.3; }
   body.home .intro-photo {
     display: block;
     float: right;
@@ -839,5 +887,5 @@ body.home .intro-photo { display: none; }
     transform: rotate(2.5deg);
   }
   body.home .intro-photo svg { width: 22px; height: 23px; top: -8px; left: calc(50% - 10px); }
-  body.home .intro-photo h1 { margin: 0 -4px; font-size: 14.5px; line-height: 35px; }
+  body.home .intro-photo .polaroid-name { margin: 0 -4px; font-size: 14.5px; line-height: 35px; }
 }

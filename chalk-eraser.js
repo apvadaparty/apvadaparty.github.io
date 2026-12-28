@@ -241,7 +241,8 @@
       masthead.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'touch' || e.button !== 0 || !ready) return;
         if (e.target.closest('.pinned-photo, .topnav li')) return;   /* something is lying on top */
-        var pick = hits(dockEraser, e) ? 'eraser' : (hits(dockChalk, e) ? 'chalk' : null);
+        /* chalk first: it is drawn in front when the two overlap */
+        var pick = hits(dockChalk, e) ? 'chalk' : (hits(dockEraser, e) ? 'eraser' : null);
         if (!pick) return;
         setTool(pick);
         masthead.setPointerCapture(e.pointerId);   /* keep hold of it off the board */

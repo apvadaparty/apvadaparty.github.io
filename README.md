@@ -21,32 +21,34 @@ a prefix — but for `apvadaparty.github.io` they are correct as written.
 
 ```
 /
-├── index.html                      Home (the prose bio)
+├── index.html                      Home (the chalkboard and the prose bio)
 ├── style.css                       The one shared stylesheet
 ├── chalk-eraser.js                 Eraser and chalk that work on the banner
 ├── board-play.js                   Homepage: brain/book loop, and dragging the photo and sticky-note menu
 ├── chalk/                          Layers of the homepage tagline, for the loop
+├── tools/check.py                  Checks the site against the rules (run it yourself)
 ├── .nojekyll                       Tell Pages: serve as-is
 ├── research/index.html             Research: areas, lab affiliations, projects
 ├── faq/index.html                  Student FAQ
 ├── blog/index.html                 Blog: list of posts
 ├── talks/index.html                Talks
-├── cv/
-│   ├── index.html                  Links to the CV PDF
-│   └── vadaparty-cv.pdf
+├── story/index.html                Placeholder; not in the menu
 └── teaching/
     ├── index.html                  Courses I instruct (JS) + TA/staff list (static)
+    ├── teaching-methods/           Teaching Methods (home, schedule, about)
     ├── courses.js                  Data + renderer for the instructor-course list
     └── cse151b/                    A fully self-contained course (see "Archiving")
         ├── index.html              Course home
-        ├── schedule.js             Schedule DATA + renderer
-        ├── syllabus.pdf
-        ├── schedule/index.html     The schedule grid (rendered from ../schedule.js)
-        ├── assignments/index.html  (placeholder — "coming soon")
-        ├── grading/index.html      (assessments & grading standards)
+        ├── schedule.js             Schedule DATA
+        ├── cse151b_syllabus.pdf
+        ├── schedule/               The schedule grid (render-schedule.js draws ../schedule.js)
+        ├── grading/index.html      Assessments & grading standards
+        ├── assignments/            Assignment handouts
+        ├── exams/                  Practice exams
         ├── project/index.html
-        ├── office-hours/index.html
-        └── readings/index.html     Readings & videos (authored HTML, not JS)
+        ├── gallery/                Student projects
+        ├── slides/                 Lecture slides
+        └── office-hours/index.html Help
 ```
 
 ## How the site works
@@ -56,15 +58,14 @@ come for free; there is no router.
 
 **Exactly two regions are JavaScript-rendered.** Everything else is authored HTML.
 
-1. The **schedule grid** on `teaching/cse151b/schedule/index.html`, rendered by
-   `schedule.js` into `<div id="schedule-grid">`.
+1. The **schedule grid** on `teaching/cse151b/schedule/index.html`, rendered from
+   `schedule.js` by `schedule/render-schedule.js` into `<div id="schedule">`.
 2. The **instructor-course list** on `teaching/index.html`, rendered by `courses.js`
    into `<div id="course-list">`.
 
 Both regions have a `<noscript>` fallback in the HTML, so with JavaScript off the schedule
-points to the syllabus PDF and the course list still shows CSE 151B. Each data file holds
-its data *and* its render function and self-registers on `DOMContentLoaded`, so the data
-travels with its renderer in a single file.
+points to the syllabus PDF and the course list still shows CSE 151B. `courses.js`
+holds its data *and* its render function; the schedule keeps them in the two files above.
 
 **The top nav is hardcoded, identical on every page, between markers:**
 
@@ -83,9 +84,9 @@ whole course folder can be copied to an archive subfolder with nothing to rewrit
 below). Relative paths depend on depth, so the block exists in **two forms**:
 
 - a **course-home** form (`schedule/`, `assignments/`, …) on `cse151b/index.html`, and
-- a **sub-page** form (`../schedule/`, `../assignments/`, …) on the six sub-pages.
+- a **sub-page** form (`../schedule/`, `../assignments/`, …) on the seven sub-pages.
 
-The six sub-pages share one identical block; the home page has the other. This two-form
+The seven sub-pages share one identical block; the home page has the other. This two-form
 split is the deliberate cost of making archival copies self-contained — see the next
 section. (The top nav does *not* have this problem because it is root-relative and points
 at site-level pages, which is also what an archived copy should still link back to.)
@@ -97,43 +98,50 @@ create its folder under `teaching/`. The hardcoded nav does not change. Update t
 `<noscript>` list in `teaching/index.html` to match (it mirrors the rendered list).
 
 **Add or edit a schedule week or item.** Edit `SCHEDULE.weeks` in
-`teaching/cse151b/schedule.js`. Each day is `{ date, items: [...] }`; each item is
-`{ type, text, href? }`. An item **with** an `href` renders as a link; **without** one it
-renders as plain text — that is how we avoid dead links. `type` is one of `pre-lecture`,
-`lecture-topic`, `discussion`, `assessment`, `deadline`.
+`teaching/cse151b/schedule.js`. Each day is `{ weekday, date, lanes: {...} }`; a lane
+(`materials`, `duePre`, `lecture`, `discussion`, `assessment`, `due`) is a list of
+`{ text, href? }`. An item **with** an `href` renders as a link; **without** one it renders as
+plain text, which is how we avoid dead links.
 
 **Change the nav.** Edit the block between `NAV:START`/`NAV:END` on one page, paste the
 identical block onto the others, then set `aria-current="page"` on the right link per page.
 
-**Update a reading.** `readings/index.html` is authored HTML (deliberately not generated),
-grouped by week. Link videos by URL; leave chapters/tutorials/surveys as plain text.
+**Update a reading.** Readings and videos live in the schedule: edit that day's `materials` in
+`teaching/cse151b/schedule.js`.
 
 **Archive an offering.** Copy the whole `cse151b/` folder to, e.g., `cse151b/su26/`.
-Because the course sub-nav, `schedule.js`, and `syllabus.pdf` are all referenced with
+Because the course sub-nav, `schedule.js`, and `cse151b_syllabus.pdf` are all referenced with
 relative paths, the copy works with no edits. Then edit the files at the **bare** route
 (`cse151b/`) to become the new offering, and add a link to the archived one in the
 "Previous offerings" list on the course home (there is a commented example there).
+
+## Checking your work
+
+```
+python3 tools/check.py
+```
+
+Lists anything that breaks a yes/no rule: main headings, alt text, matching menus, broken
+links, contrast, unused fonts. `FAIL` needs fixing; `LOOK` is a judgment call. It never
+changes a file. Add `--shots some-folder` to also save computer- and phone-size
+screenshots of the main pages (needs Playwright and Chrome).
 
 ## Design tokens
 
 Defined as CSS custom properties at the top of `style.css`:
 
-- `--bg #f4efe3` parchment background
-- `--ink #221c17` warm near-black body text
-- `--ink-soft #4a4239` muted text (captions, dates)
-- `--link #7a2024` maroon — the one accent; body links are maroon and underlined
-- `--link-visited #5f1a20`
-- `--olive #56592b` — **reserved for large/structural use only** (rules, focus rings,
-  header-band borders, the left rules on schedule item groups). Not used for small text,
-  even though it passes contrast, because the brief reserves it.
-- `--rule #cabd9f` tan borders · `--band #e9e0cd` table header band
+- `--bg #fafaf7` soft off-white background · `--band #f5f5f5` table header band
+- `--text #333333` body text · `--heading #222222` headings
+- `--accent #3a5a40` chalkboard green, the one accent: links and `h3`s
+- `--accent-dark #2a4430` visited links · `--accent-soft #d4e5d6` hover backgrounds
+- `--muted #595959` and `--faint #6a6a6a` secondary text · `--rule #eaeaea` hairlines
 
-Every text/background pair meets WCAG AA for normal text (lowest is olive-on-parchment at
-6.4:1). Body type is a serif stack (`ui-serif, "Iowan Old Style", "Palatino Linotype",
-Palatino, Georgia, serif`). The schedule is a real `<table>` that reflows below 700px into
-stacked per-day blocks; the column headers stay in the accessibility tree (visually hidden,
-not `display:none`) and each cell shows its day via a `data-day` label. Skip link, visible
-keyboard focus, and `prefers-reduced-motion` are all in.
+The course sites replace the accent: plum `#5f2c6b` for CSE 151B, forest green `#1a5c38` for
+Teaching Methods. Type is Lato throughout. The homepage board has a few approved extras of
+its own (yellow notes, Caveat handwriting, shadows); they are listed in `CLAUDE.md`.
+
+Text/background pairs should meet WCAG AA for normal text. The schedule is a real `<table>`.
+Skip link, visible keyboard focus, and `prefers-reduced-motion` are all in.
 
 ## Content & privacy decisions
 

@@ -30,6 +30,10 @@ See `README.md` for the file tree and step-by-step edit recipes; this file is th
 **Do not make it look or feel AI-generated.** The style is academic, intentional,
 and minimalist — not shiny. No emojis-as-decoration, no fancy buttons.
 
+**Wording about Annapurna:** in any new or edited site text, avoid third-person pronouns.
+Use first person, use the name, or rephrase the sentence. This includes captions, alt
+text, page descriptions, and code comments.
+
 **Forbidden:**
 - gradient hero sections
 - rounded-corner card grids
@@ -49,11 +53,38 @@ and minimalist — not shiny. No emojis-as-decoration, no fancy buttons.
 
 **Current realization of the palette/type (keep consistent unless asked to change):**
 - Background: **soft off-white `#fafaf7`**; header/table band `#f5f5f5`.
-- Main accent: **maroon `#5f1a20`** (with `#4a1418` for stronger/visited). Minimal number of accent colors. 
-- Type: **Montserrat** for body, **Lato** for headings/nav/footer (deliberate pairing,
-  loaded from Google Fonts).
+- Main accent: **chalkboard green `#3a5a40`** (with `#2a4430` for stronger/visited).
+  Minimal number of accent colors.
+- The course sites each swap in their own single accent: CSE 151B is plum `#5f2c6b`,
+  Teaching Methods is forest green `#1a5c38`.
+- Type: **Lato** throughout, loaded from Google Fonts. (Caveat is for the homepage board
+  only; see the exceptions below.)
 - Greys for secondary text are contrast-checked: `--muted #595959` (7:1, AAA),
   `--faint #6a6a6a` (5.4:1, AA). Do not lighten these past AA.
+
+### Homepage exceptions (approved by the owner — do not "fix" these)
+
+The homepage chalkboard is meant to look like real objects on a real board. These apply to
+the **homepage only**; every other page follows the rules above.
+
+- **Shadows and small gradients** on things that imitate real objects: the polaroid,
+  sticky notes, magnets, and ledge. Nowhere else.
+- **Yellow**, for the sticky-note menu only.
+- **Caveat** (handwriting), for the sticky notes and the name on the polaroid only.
+- **More JavaScript than usual**, in `board-play.js` (the brain/book loop, dragging,
+  coloring in). The page must still look right and its menu must still work without it.
+
+Rules for working on it:
+
+- **The big homepage board and the slim banner on the other pages are different.** The
+  `BANNER` block in `index.html` is its own version; do not copy one over the other. The
+  other personal pages (research, teaching, story, faq, blog, talks) share one banner.
+- **The eraser and chalk are drawn once per page** (`chalk-tray-deco`) and again as the
+  cursors in `style.css`. If you change how one looks, change all of them.
+- **Phones get their own homepage layout** (860px and below: plain links, a short board, and
+  the polaroid beside the intro). Check every homepage change at phone width too.
+- **Motion** stops when the pointer leaves, and stays off for people who have asked their
+  device for reduced motion.
 
 ---
 
@@ -65,7 +96,7 @@ and minimalist — not shiny. No emojis-as-decoration, no fancy buttons.
 - **Images:** meaningful `alt` text.
 - **Contrast:** meet **WCAG AA** minimum (4.5:1 normal text, 3:1 large). When picking
   any new color, verify the ratio before using it.
-- **Links must not rely on color alone** (the maroon sits near body-text luminance):
+- **Links must not rely on color alone** (the green sits near body-text luminance):
   links in prose/lists carry an underline; grouped nav bars may stay underline-free
   because they read as navigation.
 - **Keyboard:** everything reachable and operable; **visible focus states**
@@ -92,10 +123,11 @@ The top nav and the course sub-nav are **plain HTML written directly in each pag
 not injected by JS — so they work with JS off and appear in view-source (no `<noscript>`
 needed).
 
-- **Top nav** (personal site pages): `Home · Teaching · Research · Student FAQ · Blog · Talks`, wrapped in
-  `<!-- NAV:START — keep identical across all pages --> … <!-- NAV:END -->`.
-- **Course sub-nav** (CSE 151B pages): `Home · Schedule · Assignments · Grading ·
-  Project · Office Hours · Readings & Videos`, wrapped in
+- **Top nav** (personal site pages): `Home · Teaching · Student FAQ · Research · Talks · Blog`, wrapped in
+  `<!-- NAV:START — keep identical across all pages --> … <!-- NAV:END -->`. The homepage
+  shows this same block as sticky notes; that is styling only.
+- **Course sub-nav** (CSE 151B pages): `Home · Schedule · Grading ·
+  Assignments · Exams · Project · Gallery · Help`, wrapped in
   `<!-- COURSE-NAV:START … --> … <!-- COURSE-NAV:END -->`.
 - The block between markers must be **identical** across the pages that use it
   (only `aria-current="page"` differs per page). Changing the nav is a mechanical
@@ -114,14 +146,15 @@ personal nav to course pages.
 Exactly **two** regions are rendered from data at load time; everything else is
 authored HTML.
 
-1. **Schedule grid** — `teaching/cse151b/schedule/index.html`, rendered by
-   `teaching/cse151b/schedule.js` (`const SCHEDULE = …`) into `<div id="schedule-grid">`.
+1. **Schedule grid** — `teaching/cse151b/schedule/index.html`, rendered from
+   `teaching/cse151b/schedule.js` (`const SCHEDULE = …`) by `schedule/render-schedule.js`
+   into `<div id="schedule">`.
 2. **Instructor course list** — `teaching/index.html`, rendered by `teaching/courses.js`
    (`const COURSES = …`) into its placeholder.
 
 Rules:
-- Each data set lives in **one `.js` file**, loaded via `<script src>`, holding its data
-  *and* a small vanilla render function that self-registers on `DOMContentLoaded`.
+- Each data set lives in **one `.js` file**, loaded via `<script src>`. `courses.js` also
+  holds its small vanilla render function; the schedule's is in `render-schedule.js`.
 - **No `fetch()`** — so `file://` preview works by just opening the file.
 - `courses.js` is the **single source of truth** for which courses exist; the Teaching
   list renders from it. Adding a course does **not** touch the hardcoded nav.
@@ -138,11 +171,10 @@ Rules:
 - **Add a course:** add an entry to `teaching/courses.js`; create its folder/pages if
   it's a full course. The Teaching list updates itself; the nav does not change.
 - **Add a schedule week:** append an object to `SCHEDULE.weeks` in `schedule.js`.
-- **Add/edit a schedule item:** edit that day's `items` array (type + text, optional `href`).
+- **Add/edit a schedule item:** edit that day's `lanes` (each lane is a list of text + optional `href`).
 - **Change the nav:** find-and-replace the block between `NAV:START/END`
   (or `COURSE-NAV:START/END`) across the relevant pages.
-- **Update a reading:** edit `teaching/cse151b/readings/index.html` (authored HTML), or
-  the relevant pre-lecture item in `schedule.js`.
+- **Update a reading:** edit the day's `materials` in `teaching/cse151b/schedule.js`.
 
 ---
 
@@ -150,6 +182,9 @@ Rules:
 
 - **Preview locally:** `python3 -m http.server 8000` from the repo root → `localhost:8000`.
   (The Python server sends no-cache, so edits show on plain refresh.)
+- **Run `python3 tools/check.py` after every change** and fix anything marked `FAIL`.
+  `LOOK` items are judgment calls: tell the owner, do not silently change them. Only
+  Python is needed; it is not a build step and no page depends on it.
 - **Commit/push only when the owner asks.** Pushing to `main` auto-triggers the Pages
   build; the live site updates in ~1 min.
 - **GitHub Pages caches** `style.css` (`max-age=600`), so after a push the owner may
