@@ -9,6 +9,9 @@
      hover the ledge eraser   pick it up (or put it back, if already holding it)
      hover the ledge chalk    pick it up  — the other tool returns to the ledge
      move onto the tagline    picks up whatever you used last, if hand is empty
+
+   On the homepage (data-drag-tools on the picture) a tool is pressed and dragged
+   instead, and put down by letting go; hovering there starts the loop in board-play.js.
      leave the banner         sets the tool down on the ledge where you left
 
    The eraser only erases; the chalk only puts back what was erased. Neither one
@@ -32,6 +35,11 @@
     var dockEraser = tray && tray.querySelector('.tray-eraser');
     var dockChalk = tray && tray.querySelector('.tray-chalk');
     if (!masthead || !dockEraser || !dockChalk) return;
+    /* how big the tray is drawn, in px per SVG unit: 1 on the slim banner, 2 on
+       the homepage's large board (set by the tray's width in style.css) */
+    function trayScale() {
+      return tray.getBoundingClientRect().width / tray.viewBox.baseVal.width || 1;
+    }
 
     var canvas = document.createElement('canvas');
     canvas.className = img.className;
@@ -42,12 +50,15 @@
     img.style.display = 'none';
 
     var ctx = canvas.getContext('2d');
+    var controls = {};       /* what board-play.js is given to work with */
+    var rubbedOut = false;   /* is some chalk still missing? */
+    var picture = img;    /* what the chalk looks like now; board-play.js swaps in moving versions */
     var w = 0, h = 0, ready = false;
     var tool = null;      /* null | 'eraser' | 'chalk' — what is in hand now */
     var lastTool = 'eraser';   /* what you reached for last, for when you come back */
     var inDock = null;    /* which dock the pointer is inside right now */
     var last = null;
-    var fadeTimer = null, fading = false, fadeFrom = 0, faded = 0;
+    var fadeTimer = null, fading = false, fadeFrom = 0;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function layout() {
@@ -63,7 +74,7 @@
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(img, 0, 0, w, h);
+      ctx.drawImage(picture, 0, 0, w, h);
       ready = true;
       return true;
     }
@@ -91,9 +102,14 @@
     /* --- marking the board -------------------------------------------- */
 
     function stamp(x, y) {
-      var sw = tool === 'chalk' ? CHALK_W : ERASER_W;
-      var sh = tool === 'chalk' ? CHALK_H : ERASER_H;
-      var left = x - sw / 2, top = y - sh / 2;
+      var k = trayScale();
+      var sw = (tool === 'chalk' ? CHALK_W : ERASER_W) * k;
+      var sh = (tool === 'chalk' ? CHALK_H : ERASER_H) * k;
+      var dpr = canvas.width / w;     /* whole pixels, so patches meet without seams */
+      var left = Math.round((x - sw / 2) * dpr) / dpr, top = Math.round((y - sh / 2) * dpr) / dpr;
+      sw = Math.round(sw * dpr) / dpr;
+      sh = Math.round(sh * dpr) / dpr;
+      if (controls.onmark) controls.onmark(tool, left / w, top / h, sw / w, sh / h);
       if (tool === 'eraser') {
         stopFade();   /* still wiping — restart the clock */
         ctx.globalCompositeOperation = 'destination-out';
@@ -107,44 +123,56 @@
         ctx.beginPath();
         ctx.rect(left, top, sw, sh);
         ctx.clip();
-        ctx.drawImage(img, 0, 0, w, h);
+        ctx.clearRect(left, top, sw, sh);
+        ctx.drawImage(picture, 0, 0, w, h);
         ctx.restore();
       }
     }
 
     /* --- the chalk writing itself back in ------------------------------ */
 
-    /* Two seconds after the last wipe, the tagline fades back. Each frame draws
-       the original over what is on the canvas at just enough alpha to move the
-       total to where the curve says it should be — untouched chalk is already
-       opaque, so only the erased parts visibly come back. */
+    /* Two seconds after the last wipe, the tagline fades back: a cross-fade from the
+       canvas as it was left to the full picture. */
+    var before = document.createElement('canvas');
     function fadeStep(now) {
       if (!fading) return;
       var p = Math.min((now - fadeFrom) / FADE_MS, 1);
-      var step = (p - faded) / (1 - faded);
-      if (step > 0) {
-        ctx.globalAlpha = step;
-        ctx.drawImage(img, 0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
+      if (p < 1) {
+        ctx.globalAlpha = 1 - p;
+        ctx.drawImage(before, 0, 0, w, h);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = p;
+        ctx.drawImage(picture, 0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
         ctx.globalAlpha = 1;
+        requestAnimationFrame(fadeStep);
+      } else {
+        fading = false;
+        rubbedOut = false;
+        ctx.drawImage(picture, 0, 0, w, h);   /* land exactly */
       }
-      faded = p;
-      if (p < 1) requestAnimationFrame(fadeStep);
-      else { fading = false; ctx.drawImage(img, 0, 0, w, h); }   /* land exactly */
     }
 
     function stopFade() {
       fading = false;
+      rubbedOut = false;
       clearTimeout(fadeTimer);
     }
 
     function scheduleFade() {
       stopFade();
+      rubbedOut = true;
       fadeTimer = setTimeout(function () {
         if (reduceMotion && reduceMotion.matches) {
-          ctx.drawImage(img, 0, 0, w, h);   /* no animation if motion is unwelcome */
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(picture, 0, 0, w, h);   /* no animation if motion is unwelcome */
+          rubbedOut = false;
           return;
         }
-        faded = 0;
+        before.width = canvas.width;
+        before.height = canvas.height;
+        before.getContext('2d').drawImage(canvas, 0, 0);
         fading = true;
         fadeFrom = performance.now();
         requestAnimationFrame(fadeStep);
@@ -167,6 +195,8 @@
     masthead.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch' || !ready) return;
 
+      if (dragToUse) { if (tool) wipeTo(e); return; }
+
       /* the tray docks act on entry only, so resting on one doesn't flicker
          between picking the tool up and putting it down */
       var dock = hits(dockEraser, e) ? 'eraser' : (hits(dockChalk, e) ? 'chalk' : null);
@@ -176,7 +206,10 @@
         else if (dock === 'chalk') setTool(tool === 'chalk' ? null : 'chalk');
       }
       if (dock) { last = null; return; }
+      wipeTo(e);
+    });
 
+    function wipeTo(e) {
       var r = canvas.getBoundingClientRect();
       var x = e.clientX - r.left, y = e.clientY - r.top;
       var over = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
@@ -185,11 +218,11 @@
       /* reaching the tagline with an empty hand picks up whatever you used last */
       if (!tool) setTool(lastTool);
       sweep(x, y);
-    });
+    }
 
     /* Put a tool down on the ledge below wherever the pointer left the banner —
-       you set it down where you stopped, not back in its original spot. The tray
-       is 1 SVG unit per px, so the shift is a plain translate. */
+       you set it down where you stopped, not back in its original spot. The shift
+       is measured in px, so divide by the tray's scale to get SVG units. */
     function dropAt(which, clientX) {
       var g = which === 'chalk' ? dockChalk : dockEraser;
       g.removeAttribute('transform');            /* measure from its home spot */
@@ -197,11 +230,34 @@
       var board = masthead.getBoundingClientRect();
       var half = r.width / 2;
       var target = Math.min(Math.max(clientX, board.left + half), board.right - half);
-      var dx = target - (r.left + half);
+      var dx = (target - (r.left + half)) / trayScale();
       g.setAttribute('transform', 'translate(' + dx.toFixed(1) + ' 0)');
     }
 
+    /* Homepage only: a tool works while you drag it. Press on it to pick it up, drag
+       it over the chalk, and let go to put it down on the ledge below. */
+    var dragToUse = img.hasAttribute('data-drag-tools');
+    if (dragToUse) {
+      masthead.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0 || !ready) return;
+        if (e.target.closest('.pinned-photo, .topnav li')) return;   /* something is lying on top */
+        var pick = hits(dockEraser, e) ? 'eraser' : (hits(dockChalk, e) ? 'chalk' : null);
+        if (!pick) return;
+        setTool(pick);
+        masthead.setPointerCapture(e.pointerId);   /* keep hold of it off the board */
+        e.preventDefault();
+      });
+      var putDown = function (e) {
+        if (!tool) return;
+        dropAt(tool, e.clientX);
+        setTool(null);
+      };
+      masthead.addEventListener('pointerup', putDown);
+      masthead.addEventListener('pointercancel', putDown);
+    }
+
     masthead.addEventListener('pointerleave', function (e) {
+      if (dragToUse) return;
       inDock = null;
       if (tool) dropAt(tool, e.clientX);
       setTool(null);      /* out of your hand, down on the ledge */
@@ -217,6 +273,22 @@
       /* layout still settling — try once more on the next frame */
       requestAnimationFrame(layout);
     }
+
+    /* controls for board-play.js */
+    controls = {
+      canvas: canvas,
+      src: img.src,
+      holding: function () { return tool !== null; },
+      rubbedOut: function () { return rubbedOut; },
+      show: function (next) {
+        stopFade();
+        picture = next;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(picture, 0, 0, w, h);
+      },
+      onmark: null     /* called with (tool, x, y, width, height) for each mark, as fractions of the picture */
+    };
+    document.dispatchEvent(new CustomEvent('chalkready', { detail: controls }));
   }
 
   function start() {

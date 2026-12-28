@@ -16,34 +16,59 @@
   <a class="site-name" href="/">Annapurna Vadaparty</a>
   <ul>
     <li><a href="/" aria-current="page">Home</a></li>
-    <li><a href="/research/">Research</a></li>
     <li><a href="/teaching/">Teaching</a></li>
+    <li><a href="/research/">Research</a></li>
+    <li><a href="/faq/"><span class="nav-long">Student </span>FAQ</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/talks/">Talks</a></li>
   </ul>
 </nav>
 <!-- NAV:END -->
-<!-- BANNER:START — keep identical across all personal-site pages -->
-<img class="chalk-tagline" src="/chalktext_fontmeme_contescript.png" alt="Bringing learning sciences to the classroom.">
+<!-- BANNER:START — homepage version: large board with the polaroid and looped
+     tagline. The other pages keep the slim banner; don't copy this block to them. -->
+<div class="board-id">
+  <div class="pinned-photo">
+    <img src="/coffee_shop_crop.jpg" alt="Annapurna smiling, chin on hand, at a coffee shop table">
+    <!-- magnet -->
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 46 48" width="32" height="34" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24.5" cy="26" r="19" fill="#0c1a10" opacity="0.35"/>
+      <circle cx="22" cy="22" r="19" fill="#191919"/>
+      <circle cx="22" cy="21" r="14.5" fill="#2c2c2c"/>
+      <path d="M12 17a11 11 0 0 1 9-7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h1>Annapurna Vadaparty</h1>
+  </div>
+</div>
+<img class="chalk-tagline" data-drag-tools src="/chalktext_home_loop.png" alt="Bringing learning sciences to the classroom, with arrows looping between learning sciences and classroom, a small brain, and a book with an apple on top.">
 <!-- chalk tray decorations -->
 <svg class="chalk-tray-deco" aria-hidden="true" focusable="false" viewBox="0 -2.5 116 22.5" width="116" height="22.5" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="eraser-top-clip">
-      <polygon points="0,7.5 4,3.5 44,3.5 40,7.5"/>
-    </clipPath>
-  </defs>
-  <!-- eraser: rectangular prism, 25% taller. The group is one tool: JS hides it
-       while the eraser is "in hand" as the cursor. -->
+  <!-- eraser: felt strips on a backing, seen from the front and a little above. The group is
+       one tool: JS hides it while the eraser is "in hand" as the cursor. -->
   <g class="tray-eraser">
-    <rect x="0" y="7.5" width="40" height="12.5" rx="1.5" ry="1.5" fill="#1a1a1a"/>
-    <polygon points="0,7.5 4,3.5 44,3.5 40,7.5" fill="#3a3a3a"/>
-    <polygon points="40,7.5 44,3.5 44,16 40,20" fill="#111111"/>
-    <!-- eraser top face: felt texture lines parallel to long axis -->
-    <line x1="1.33" y1="6.17" x2="41.33" y2="6.17" stroke="#666" stroke-width="0.4" clip-path="url(#eraser-top-clip)"/>
-    <line x1="2.67" y1="4.83" x2="42.67" y2="4.83" stroke="#666" stroke-width="0.4" clip-path="url(#eraser-top-clip)"/>
-    <!-- eraser bottom: grainy chalk dust smudges -->
-    <ellipse cx="6"  cy="19.5" rx="3"   ry="0.7" fill="white" opacity="0.25"/>
-    <ellipse cx="15" cy="19"   rx="2.2" ry="0.6" fill="white" opacity="0.20"/>
-    <ellipse cx="25" cy="19.5" rx="2.8" ry="0.7" fill="white" opacity="0.28"/>
-    <ellipse cx="33" cy="19"   rx="2"   ry="0.6" fill="white" opacity="0.20"/>
+    <!-- right end: the ends of the five felt strips -->
+    <polygon points="40,7.5 45,1.5 45,14 40,20" fill="#1c1c1c"/>
+    <path d="M41 6.3v12.3M42 5.1v12.3M43 3.9v12.3M44 2.7v12.3" stroke="#4e4e4b" stroke-width="0.35"/>
+    <polygon points="1,7.8 5.6,1.8 45,1.5 40,7.8" fill="#1c1c1c"/>
+    <!-- top: five long felt strips, each with a paler worn edge -->
+    <path d="M5.25 2.10H43.90" stroke="#565652" stroke-width="1.32" stroke-linecap="round"/>
+    <path d="M5.25 2.10H43.90" stroke="#2b2b2b" stroke-width="0.70" stroke-linecap="round"/>
+    <path d="M4.25 3.30H42.90" stroke="#60605c" stroke-width="1.32" stroke-linecap="round"/>
+    <path d="M4.25 3.30H42.90" stroke="#303030" stroke-width="0.70" stroke-linecap="round"/>
+    <path d="M3.25 4.50H41.90" stroke="#6c6c68" stroke-width="1.32" stroke-linecap="round"/>
+    <path d="M3.25 4.50H41.90" stroke="#363636" stroke-width="0.70" stroke-linecap="round"/>
+    <path d="M2.25 5.70H40.90" stroke="#686864" stroke-width="1.32" stroke-linecap="round"/>
+    <path d="M2.25 5.70H40.90" stroke="#323232" stroke-width="0.70" stroke-linecap="round"/>
+    <path d="M1.25 6.90H39.90" stroke="#74746f" stroke-width="1.32" stroke-linecap="round"/>
+    <path d="M1.25 6.90H39.90" stroke="#383838" stroke-width="0.70" stroke-linecap="round"/>
+    <!-- front: the side of the nearest strip, on its backing -->
+    <rect x="0.2" y="16.6" width="39.8" height="3.4" rx="0.6" fill="#121212"/>
+    <rect x="0.2" y="7.4" width="39.8" height="10" rx="1.6" fill="#262626" stroke="#5e5e5a" stroke-width="0.4"/>
+    <path d="M1.6 8.5C10 7.9 30 7.9 38.6 8.6" fill="none" stroke="#8b8b85" stroke-opacity="0.55" stroke-width="0.7" stroke-linecap="round"/>
+    <!-- felt fibres and chalk dust -->
+    <path d="M17.4 13.3h2.3M17.8 13.0h1.7M8.3 13.0h1.7M29.0 10.1h1.1M5.1 15.1h1.8M3.4 16.3h2.3M24.2 13.7h0.9M2.5 13.1h0.7M8.5 11.1h0.7M17.8 12.5h2.1M19.7 13.9h1.5M24.5 12.6h1.1M35.9 16.4h2.1M26.1 11.6h1.0M11.8 9.9h2.0M15.6 15.3h1.3M34.6 15.3h0.6M9.1 15.8h1.4M35.3 12.2h0.7M23.4 14.8h1.1M5.0 11.7h2.3M27.8 10.2h1.0M5.4 9.8h2.0M8.0 13.3h1.4M8.5 14.5h0.8M23.9 10.2h1.4M9.2 11.3h2.3M29.3 11.5h2.2M9.2 12.2h2.1M23.8 10.1h2.4M9.3 11.2h2.0M13.2 11.5h0.7M5.1 13.5h1.0M22.4 12.0h1.4" stroke="#8f8f8a" stroke-opacity="0.4" stroke-width="0.28" stroke-linecap="round"/>
+    <path d="M34.6 12.8h1.7M31.5 10.7h0.9M32.9 15.1h1.1M8.5 14.6h2.5M8.7 16.1h2.4M22.5 12.4h0.8M3.3 16.1h1.1M26.0 11.2h2.2M22.3 11.5h1.0M26.5 9.9h1.1M21.0 15.4h1.8M11.5 15.8h1.0M2.6 11.3h1.5M4.1 10.6h1.3M21.5 10.3h1.3M32.3 16.3h1.9M25.5 13.5h0.9M3.2 9.5h2.4M25.8 16.1h0.6M23.6 12.8h2.1" stroke="#0e0e0e" stroke-opacity="0.7" stroke-width="0.32" stroke-linecap="round"/>
+    <path d="M12.8 19.4h0.7M20.6 18.1h1.7M27.1 18.0h1.6M33.1 16.3h1.4M32.6 18.8h1.1M28.9 18.7h1.3M23.2 16.4h1.3M22.7 15.0h1.4M35.8 18.8h1.5M15.2 18.1h1.3M17.0 18.6h0.7M27.5 14.7h1.3" stroke="#efefea" stroke-opacity="0.45" stroke-width="0.36" stroke-linecap="round"/>
+    <path d="M4.2 5.70h2.5M22.9 2.10h1.9M11.9 5.70h0.8M9.2 4.50h1.9M8.1 6.90h2.4M19.9 5.70h1.2M25.5 5.70h1.2M30.0 5.70h2.2M34.5 3.30h1.5M32.9 6.90h1.2M21.9 3.30h2.3M30.0 2.10h2.5M31.6 4.50h1.0M12.6 5.70h1.2M16.1 5.70h1.7M28.1 4.50h2.3" stroke="#b5b5ae" stroke-opacity="0.5" stroke-width="0.26" stroke-linecap="round"/>
   </g>
   <!-- chalk: rectangle body with oval right end cap -->
   <g class="tray-chalk">
@@ -55,29 +80,20 @@
 </header>
 
 <main id="main" class="wrap home">
-  <aside class="profile">
-    <img class="headshot" src="/coffee_shop_pic.jpg" alt="Annapurna Vadaparty">
-    <h1>Annapurna Vadaparty</h1>
-    <ul class="profile-links">
-      <li>
-        <a href="https://scholar.google.com/citations?user=L77bcNoAAAAJ&hl=en" aria-label="Google Scholar">
-          <!-- Google Scholar cap icon -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
-          Google Scholar
-        </a>
-      </li>
-      <li>
-        <a href="https://www.linkedin.com/in/annapurna-vadaparty/" aria-label="LinkedIn">
-          <!-- LinkedIn "in" logomark -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-      </li>
-    </ul>
-  </aside>
-
   <div class="home-body">
-  <p class="greeting">Hello!</p>
+  <!-- phones only: the same polaroid as on the board, beside the intro (style.css shows one or the other) -->
+  <div class="pinned-photo intro-photo">
+    <img src="/coffee_shop_crop.jpg" alt="Annapurna smiling, chin on hand, at a coffee shop table">
+    <!-- magnet -->
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 46 48" width="32" height="34" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24.5" cy="26" r="19" fill="#0c1a10" opacity="0.35"/>
+      <circle cx="22" cy="22" r="19" fill="#191919"/>
+      <circle cx="22" cy="21" r="14.5" fill="#2c2c2c"/>
+      <path d="M12 17a11 11 0 0 1 9-7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h1>Annapurna Vadaparty</h1>
+  </div>
+  <p class="greeting">Hello! I'm Annapurna.</p>
   <p>
     I'm a recent Ph.D. graduate from UC San Diego where I studied Computer Science and
     Engineering with a Specialization in Cognitive Science.
@@ -102,6 +118,22 @@
     See my <a href="/research/">research</a> or the courses I
     <a href="/teaching/">teach and have supported</a>.
   </p>
+  <ul class="profile-links">
+    <li>
+      <a href="https://scholar.google.com/citations?user=L77bcNoAAAAJ&hl=en" aria-label="Google Scholar">
+        <!-- Google Scholar cap icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
+        Google Scholar
+      </a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/in/annapurna-vadaparty/" aria-label="LinkedIn">
+        <!-- LinkedIn "in" logomark -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </li>
+  </ul>
   </div>
 </main>
 
@@ -139,7 +171,7 @@
   update();
 }());
 </script>
+<script src="/board-play.js" defer></script>   <!-- must come before chalk-eraser.js -->
 <script src="/chalk-eraser.js" defer></script>
-<script src="/profile-pin.js" defer></script>
 </body>
 </html>

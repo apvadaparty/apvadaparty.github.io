@@ -23,8 +23,14 @@ a prefix — but for `apvadaparty.github.io` they are correct as written.
 /
 ├── index.html                      Home (the prose bio)
 ├── style.css                       The one shared stylesheet
+├── chalk-eraser.js                 Eraser and chalk that work on the banner
+├── board-play.js                   Homepage: brain/book loop, and dragging the photo and sticky-note menu
+├── chalk/                          Layers of the homepage tagline, for the loop
 ├── .nojekyll                       Tell Pages: serve as-is
 ├── research/index.html             Research: areas, lab affiliations, projects
+├── faq/index.html                  Student FAQ
+├── blog/index.html                 Blog: list of posts
+├── talks/index.html                Talks
 ├── cv/
 │   ├── index.html                  Links to the CV PDF
 │   └── vadaparty-cv.pdf

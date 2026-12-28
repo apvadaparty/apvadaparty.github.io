@@ -92,7 +92,7 @@ The top nav and the course sub-nav are **plain HTML written directly in each pag
 not injected by JS — so they work with JS off and appear in view-source (no `<noscript>`
 needed).
 
-- **Top nav** (personal site pages): `Home · Research · Teaching · CV`, wrapped in
+- **Top nav** (personal site pages): `Home · Teaching · Research · Student FAQ · Blog · Talks`, wrapped in
   `<!-- NAV:START — keep identical across all pages --> … <!-- NAV:END -->`.
 - **Course sub-nav** (CSE 151B pages): `Home · Schedule · Assignments · Grading ·
   Project · Office Hours · Readings & Videos`, wrapped in
