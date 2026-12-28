@@ -230,10 +230,13 @@
   /* ================= 2. dragging ================= */
 
   var SLOP = 5;            /* px the pointer must travel before a click counts as a drag */
-  var pieces = [], drag = null, topmost = 1, justDragged = false, pressed = null;
+  /* style.css stacks the photo's group at 2 and the menu at 3, so start above both */
+  var pieces = [], drag = null, topmost = 3, justDragged = false, pressed = null;
 
+  /* Each piece is picked up with its group: .board-id and .topnav each make their own
+     stacking context, so raising a piece alone can never lift it past the other group. */
   masthead.querySelectorAll('.pinned-photo, .topnav li').forEach(function (el) {
-    pieces.push({ el: el, x: 0, y: 0 });
+    pieces.push({ el: el, group: el.closest('.board-id, .topnav'), x: 0, y: 0 });
   });
 
   function pieceOf(target) {
@@ -262,6 +265,7 @@
       minX: b.left - r.left, maxX: b.right - r.right, minY: b.top - r.top, maxY: b.bottom - r.bottom
     };
     pressed = e.target.closest('a');
+    p.group.style.zIndex = ++topmost;   /* the group first, then the piece inside it */
     p.el.style.zIndex = ++topmost;
     p.el.classList.add('lifted');   /* style.css peels a note up as soon as it is pressed */
   });
@@ -330,7 +334,8 @@
   window.addEventListener('resize', function () {
     if (window.innerWidth === width) return;
     width = window.innerWidth;
-    pieces.forEach(function (p) { moveTo(p, 0, 0); });
+    pieces.forEach(function (p) { moveTo(p, 0, 0); p.el.style.zIndex = p.group.style.zIndex = ''; });
+    topmost = 3;
   });
 
   /* ================= start ================= */
