@@ -22,7 +22,7 @@
   --rule:        #eaeaea;  /* hairline borders        */
   --rule-soft:   #e5e5e5;  /* faint dividers          */
   --muted:       #595959;  /* footer / secondary; 7:1 on white (AAA) */
-  --faint:       #6a6a6a;  /* dates / least important; 5.4:1 on white (AA) */
+  --faint:       #6a6a6a;  /* dates / least important; 5.17:1 on --bg (AA) */
   --maxw:        92vw;  /* reading measure — grows with the viewport, uncapped */
 }
 
@@ -433,6 +433,42 @@ main p a, main li a, main dd a, main dt a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* ---- publication list (/research/, rendered by publications.js) ----
+   One entry per row: the venue as a kicker, the title, then every author with
+   mine in bold. Hairline rules rather than boxes, so the list stays a list. */
+.pub-note { color: var(--muted); margin: 0 0 1.5rem; }
+.pub-year { margin: 1.75rem 0 .9rem; }   /* h3 gives it the accent; this is spacing only */
+.pub-year:first-of-type { margin-top: 0; }
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub-list > li {
+  margin: 0 0 1.4rem;
+  padding: 0 0 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.pub-list > li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.pub-venue {
+  display: block;
+  font-family: 'Lato', sans-serif;
+  font-size: .85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.pub-title {
+  display: block;
+  margin: .3rem 0 .4rem;
+  font-style: normal;          /* <cite> for the work, but set upright like a title */
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--heading);
+}
+.pub-authors {
+  display: block;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: var(--faint);
+}
+.pub-authors strong { color: var(--text); }   /* my own name */
 
 /* ---- blockquote ---- */
 blockquote {
