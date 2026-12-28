@@ -837,7 +837,6 @@ body.home main.home {
 @media (prefers-reduced-motion: no-preference) {
   html:has(body.home) { scroll-behavior: smooth; }
 }
-body.home .profile-links { justify-content: flex-start; }
 /* tray tools at twice the slim banner's size, on the right, and matching cursors; the
    eraser in hand shows its felt strips, each with a paler worn edge */
 body.home .chalk-tray-deco { width: 232px; height: 45px; left: auto; right: 5%; opacity: 1; }
